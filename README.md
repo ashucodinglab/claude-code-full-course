@@ -6,7 +6,13 @@ Build a real 3D website with Claude Code, from the first prompt to a shop that i
 
 ## Start here
 
-1. **Download everything:** [claude-course.zip](https://github.com/ashucodinglab/claude-code-full-course/raw/main/claude-course.zip). Unzip it, and you have the same folders as in the video.
+1. **Download the files.** Unzip them, and you have the same folders as in the video:
+
+   | Download | For whom |
+   |---|---|
+   | **[Starter files](https://github.com/ashucodinglab/claude-code-full-course/raw/main/claude-course-starter.zip)** | You want to build the project with the video: pictures, prompts and our 3D keyboard |
+   | **[Complete files](https://github.com/ashucodinglab/claude-code-full-course/raw/main/claude-course.zip)** | You also want the finished, working project and our results |
+
 2. In VS Code, open the folder `1_practice` for chapter 2, and `2_keyfire` from chapter 3 on.
 3. Follow the video. You find every prompt in [ALL_PROMPTS.md](ALL_PROMPTS.md), or chapter by chapter below.
 
