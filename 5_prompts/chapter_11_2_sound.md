@@ -1,0 +1,1 @@
+Add a quiet key sound to our 3D keyboard. When a key is pressed, we hear a short, soft click, made in code, without a sound file. A small button in the section "Type on it" switches it on and off. It shows how it is now, so at the start it says "Sound off". Change nothing on the owner page. Test it, run all tests, and save it with Git.

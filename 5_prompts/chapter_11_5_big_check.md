@@ -1,0 +1,1 @@
+ultracode: check our complete website before we go live. Use one agent for each topic: phone at 375 px, speed, accessibility, security, and texts. Let a second agent try to disprove every finding, so that only real problems stay. Change nothing and save no test orders. Give me one table: problem, file, how bad it is (high, medium or low), and how to fix it.

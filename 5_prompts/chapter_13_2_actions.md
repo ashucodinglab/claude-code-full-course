@@ -1,0 +1,1 @@
+Create the branch automatic-tests. Add a GitHub workflow that runs npm ci, npm run build and npm test for every pull request and for every push to main. Use Node.js 24 and give it only the right to read. No secret keys are needed, so check that the build also works without .env.local. Save it with Git and push the branch.

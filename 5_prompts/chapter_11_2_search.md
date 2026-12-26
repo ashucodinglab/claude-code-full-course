@@ -1,0 +1,1 @@
+Add a search to the owner page. One field above the list searches in the name, the email and the order number while I type. Next to it I can choose a status: all, new, packed or sent. If nothing is found, say so. Change nothing on the shop page. Test it with made-up answers from the database, so that you need no password. Then run all tests, and save it with Git.

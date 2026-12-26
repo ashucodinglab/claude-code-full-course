@@ -1,0 +1,1 @@
+Create the branch order-limits. Our order form accepts names and emails of any length. Limit the name to 80 and the email to 254 characters. The form shows a short sentence, and the database refuses the order. Write the change for the database into a new file in supabase/migrations, but don't run it yet. Then save everything with Git.

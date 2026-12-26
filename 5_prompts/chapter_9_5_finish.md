@@ -1,0 +1,1 @@
+Repair what the review found, if there is something real. Then run the new file from supabase/migrations in my Supabase practice project, bring the branch order-limits into main, and run npm run build. At the end, try one order directly at the database with a name that is 100 characters long, and tell me what the database answered.

@@ -1,0 +1,1 @@
+Bring the branches worktree-sound and worktree-search into main, one after the other. After each one, run the build and all tests. If both changed the same line, show me the two versions and ask me. At the end, tell me in one sentence what is new for the customer and what is new for the owner.

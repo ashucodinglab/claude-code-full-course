@@ -1,0 +1,1 @@
+Break one thing in our shop on purpose, so that we can practise: in the check of our order form, the highest amount should be 8 instead of 9. Change only this one number, no test, and don't repair it. Save it with Git and the message "Small change".

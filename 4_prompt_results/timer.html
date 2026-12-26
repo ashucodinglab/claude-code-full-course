@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px;
+    background: #121212;
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+    text-align: center;
+  }
+  h1 { font-size: 2rem; font-weight: 500; }
+  #time {
+    font-size: clamp(5rem, 28vw, 12rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  button {
+    min-width: 96px;
+    min-height: 52px;
+    padding: 0 20px;
+    font: inherit;
+    font-size: 1.15rem;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #666;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  /* Dark text on orange is easier to read than white. */
+  #start { background: #ff8c1a; border-color: #ff8c1a; color: #121212; font-weight: 700; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  #done { font-size: 1.1rem; color: #ddd; }
+</style>
+</head>
+<body>
+  <h1>Focus</h1>
+  <div id="time" role="timer">25:00</div>
+  <div class="buttons">
+    <button id="start" type="button">Start</button>
+    <button id="pause" type="button">Pause</button>
+    <button id="reset" type="button">Reset</button>
+  </div>
+  <p id="done" aria-live="polite">Finished today: 0</p>
+
+<script>
+  const DURATION = 25 * 60 * 1000;
+  const KEY = "focus-finished";
+
+  const timeEl = document.getElementById("time");
+  const doneEl = document.getElementById("done");
+
+  let remaining = DURATION;
+  let endAt = null;       // clock time when the run ends; null while not running
+  let memory = null;      // used if the browser blocks storage
+
+  function load() {
+    let data = memory;
+    try { data = JSON.parse(localStorage.getItem(KEY)) || memory; } catch (e) {}
+    const today = new Date().toDateString();
+    return data && data.day === today ? data : { day: today, count: 0 };
+  }
+
+  function addFinished() {
+    const data = load();
+    data.count += 1;
+    memory = data;
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function show() {
+    const seconds = Math.ceil(remaining / 1000);
+    const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const s = String(seconds % 60).padStart(2, "0");
+    timeEl.textContent = m + ":" + s;
+    doneEl.textContent = "Finished today: " + load().count;
+  }
+
+  // The time left is always worked out from the clock, so it stays right
+  // even when the browser slows down a hidden tab.
+  function update() {
+    if (endAt !== null) {
+      remaining = Math.max(0, endAt - Date.now());
+      if (remaining === 0) {
+        endAt = null;
+        addFinished();
+      }
+    }
+    show();
+  }
+
+  document.getElementById("start").onclick = () => {
+    if (endAt !== null) return;
+    if (remaining === 0) remaining = DURATION;
+    endAt = Date.now() + remaining;
+    update();
+  };
+
+  document.getElementById("pause").onclick = () => {
+    update();
+    endAt = null;
+  };
+
+  document.getElementById("reset").onclick = () => {
+    endAt = null;
+    remaining = DURATION;
+    show();
+  };
+
+  setInterval(update, 200);
+  document.addEventListener("visibilitychange", update);
+  show();
+</script>
+</body>
+</html>

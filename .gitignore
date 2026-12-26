@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+.claude/settings.local.json
+.claude/worktrees
+test-results
+playwright-report
+.DS_Store

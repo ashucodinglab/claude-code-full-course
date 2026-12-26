@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ash: #05060a;
+  --font-title: 'Big Shoulders Variable', Impact, sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-ash);
+    color: white;
+    scroll-behavior: smooth;
+  }
+
+  /* Swiping sideways turns the keyboard, up and down scrolls the page */
+  main {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  :focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-[46px] cursor-pointer items-center justify-center rounded-md bg-white px-[22px] font-bold text-black transition-colors hover:bg-white/85;
+  }
+
+  /* Section title: extra bold capitals */
+  .title {
+    @apply font-title font-extrabold uppercase;
+    font-size: clamp(50px, min(6.2vw, 10.4vh), 116px);
+    line-height: 0.9;
+  }
+}
+
+/* The name at the top of the page */
+.hero {
+  font-size: min(24vw, 30vh, 249px);
+  line-height: 0.8;
+}
+
+@media (max-width: 1023px) {
+  .hero { font-size: min(27vw, 30vh); }
+}
+
+.type-title {
+  font-size: min(116px, 14vh, calc(88vw / (var(--n) * 0.46)));
+  line-height: 1.1;
+}
+
+/* A few faint specks of dust in the dark */
+.dust {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(1px 1px at 12% 34%, white, transparent), radial-gradient(1px 1px at 57% 12%, white, transparent),
+    radial-gradient(1px 1px at 83% 61%, white, transparent), radial-gradient(1px 1px at 31% 86%, white, transparent);
+  background-size: 430px 370px;
+}
+
+.caret {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .caret { animation: none; }
+}
